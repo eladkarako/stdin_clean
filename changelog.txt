@@ -1,2 +1,5 @@
+26.8.4
++ adding ttx guard, only working from pipeline to make sure getting EOF.
+
 26.8.2
 + initial

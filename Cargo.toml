@@ -1,6 +1,6 @@
 [package]
 name = "stdin_clean"
-version = "26.8.2"
+version = "26.8.4"
 edition = "2024"
 
 [dependencies]

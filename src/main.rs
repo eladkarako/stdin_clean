@@ -1,4 +1,4 @@
-use std::io::{self, BufRead, BufWriter, Write};
+use std::io::{self, BufRead, BufWriter, IsTerminal, Write};
 
 fn strip_ansi_and_controls_from_bytes_line(line: &[u8], out: &mut Vec<u8>) {
     out.clear();
@@ -89,6 +89,11 @@ fn trim_spaces_tabs(bytes: &[u8]) -> &[u8] {
 }
 
 fn main() -> io::Result<()> {
+    if io::stdin().is_terminal() {
+        // STDIN is not a pipe. it is an interactive TTY. no EOF will arrive automatically, so the app will just hang.
+        return Ok(());
+    }
+
     let mut stdin_handle = io::BufReader::new(io::stdin().lock());
     let mut stdout_handle = BufWriter::new(io::stdout().lock());
     let eol = if cfg!(windows) { "\r\n" } else { "\n" };
